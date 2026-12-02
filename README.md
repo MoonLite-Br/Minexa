@@ -1,14 +1,28 @@
-# Minexa（旧名:MineServe Mobile）
+# Minexa (Fork - Tiếng Việt)
+
+> **Đây là bản fork** của [lovehutaocute/Minexa](https://github.com/lovehutaocute/Minexa).  
+> Toàn bộ chức năng gốc được giữ nguyên. Chỉ bổ sung hỗ trợ ngôn ngữ **Tiếng Việt** cho giao diện (UI).
 
 <div align="center">
 
-# ✅ Now Working · 可以正常使用
+# ✅ Now Working · Có thể sử dụng bình thường
 
-**Run Minecraft servers on an Android phone, no root required.**
+**Chạy máy chủ Minecraft Java / Bedrock trực tiếp trên điện thoại Android — không cần root.**
 
-[简体中文](./README.zh-CN.md) · [Architecture](./ARCHITECTURE.md) · [Changelog](./CHANGELOG.md) · [Automation inventory](./docs/AUTOMATION-TASKS.md)
+[简体中文](./README.zh-CN.md) · [Architecture](./ARCHITECTURE.md) · [Changelog](./CHANGELOG.md)
 
 </div>
+
+### Thay đổi so với bản gốc
+- Thêm gói ngôn ngữ **Tiếng Việt** (`values-vi`) cho các phần UI chính: tab, thông báo, trạng thái server, thao tác thường dùng…
+- Khi đặt ngôn ngữ hệ thống Android là **Tiếng Việt**, app sẽ hiển thị giao diện tiếng Việt.
+- Các chuỗi chưa dịch vẫn dùng tiếng Anh (fallback).
+
+### Tải APK
+- Vào [Actions](https://github.com/MoonLite-Br/Minexa/actions) → chọn workflow chạy thành công → tải artifact **MineServeMobile-debug** hoặc release APK (nếu có).
+- Hoặc xem [Releases](https://github.com/MoonLite-Br/Minexa/releases) nếu đã có tag.
+
+---
 
 Minexa is a native Android app that runs Minecraft **Java and Bedrock** servers on a phone: Java-edition cores run on the bundled Termux runtime, a PRoot container, or a native JRE, while Bedrock is served by PowerNukkitX / PocketMine-MP / Allay or by **Mojang's official Bedrock Dedicated Server (BDS)** directly. It manages multiple servers, plugins and mods, integrates with Modrinth, tunnels and meshes networks, backs up automatically, keeps the process alive in the background, schedules tasks, and exposes MCP and FTP endpoints — all without root.
 
@@ -51,12 +65,12 @@ Upgrading from 1.3.2 or earlier prompts a one-time migration from app-private st
 
 ### Option 1: download the APK
 
-Grab the `arm64-v8a` APK from the [Releases page](https://github.com/lovehutaocute/Minexa/releases).
+Grab the `arm64-v8a` APK from the [Releases page](https://github.com/MoonLite-Br/Minexa/releases).
 
 ### Option 2: build it yourself
 
 ```powershell
-git clone https://github.com/lovehutaocute/Minexa.git
+git clone https://github.com/MoonLite-Br/Minexa.git
 cd Minexa
 .\gradlew.bat :app:assembleDebug
 ```

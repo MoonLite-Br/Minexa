@@ -155,20 +155,24 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
-          if [ -z "${KEYSTORE_BASE64:-}" ]; then
-            echo "::error::缺少 GitHub Secret KEYSTORE_BASE64，无法用发布密钥签名"
+          mkdir -p signing
+          if [ -f signing/debug.keystore ]; then
+            echo "Đã có signing/debug.keystore trong repo, dùng luôn."
+          elif [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > signing/debug.keystore
+            echo "Đã khôi phục keystore từ secret KEYSTORE_BASE64"
+          else
+            echo "::error::Thiếu signing/debug.keystore và secret KEYSTORE_BASE64"
             exit 1
           fi
-          mkdir -p signing
-          echo "$KEYSTORE_BASE64" | base64 -d > signing/debug.keystore
-          EXPECTED="0b629e9ec7390136ae0c204dd95de5614261cd2e37b7b84ac6de402b5985fbdb"
+          EXPECTED="b89fdfd942f51b904ea1edaa136c1dc76050c1b2405617185c5ab44b87a125e7"
           ACTUAL=$(sha256sum signing/debug.keystore | cut -d' ' -f1)
           if [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "::error::keystore 文件哈希不匹配（期望 $EXPECTED，实际 $ACTUAL），拒绝用错误密钥签名"
+            echo "::error::keystore hash không khớp (mong đợi $EXPECTED, thực tế $ACTUAL)"
             exit 1
           fi
           keytool -list -keystore signing/debug.keystore -storepass android -alias androiddebugkey > /dev/null
-          echo "发布签名密钥就绪：alias=androiddebugkey，文件 SHA-256=$ACTUAL"
+          echo "Keystore sẵn sàng: alias=androiddebugkey, SHA-256=$ACTUAL"
 
       - name: Grant execute permission
         run: chmod +x gradlew
@@ -197,9 +201,9 @@ jobs:
           echo "APK: $APK"
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)
           "$APKSIGNER" verify --print-certs "$APK"
-          "$APKSIGNER" verify --print-certs "$APK" | grep -qi "f229d2aa9ab55b8b2c196fc61e901c8b55fc66b5d21aae6e6cb91042f2526636" \
+          "$APKSIGNER" verify --print-certs "$APK" | grep -qi "1c2290dcad70ff53271e474984d591b9bf816e0ce0402b112f1d9a6e4f1c172b" \
             || { echo "::error::release APK 的签名证书与发布密钥不一致"; exit 1; }
-          echo "签名校验通过：与线上版本同一把密钥"
+          echo "签名校验通过：khớp với keystore của fork này"
 
       # 不上传 R8 mapping.txt：它随混淆表增长体积巨大（本项目约 196 MB，而 APK 仅 14 MB），
       # 不适合挂在 Release 资产里。需要还原线上崩溃堆栈时，用同一提交本地
